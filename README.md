@@ -1,1 +1,1 @@
-# Projeto pessoal ainda em desenvolvimento
+# Projeto acadêmico ainda em desenvolvimento
