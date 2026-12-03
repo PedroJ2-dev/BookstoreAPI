@@ -1,7 +1,8 @@
-import { Body, Controller, Delete, Get, Param, ParseIntPipe, Post, Query, UseGuards } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, ParseIntPipe, Patch, Post, Query, UseGuards } from '@nestjs/common';
 import { AdminGuard } from '../auth/admin/admin.guard.js';
 import { LivrosService } from './livros.service.js';
 import { CreateLivroDto } from './DTOs/createLivroDto.js';
+import { UpdateLivroDto } from './DTOs/updateLivroDto.js'
 
 @Controller('livros')
 export class LivrosController {
@@ -9,16 +10,8 @@ export class LivrosController {
 
     //Get /livros
     @Get()
-    async findAll() {
+    findAll() {
         return this.livrosService.findAll();
-    }
-
-    //Post /livros (Body no postman com: name<string>, autor<string>, ano<number>)
-    @Post()
-    async create(@Body() createLivroDto: CreateLivroDto){
-        createLivroDto.titulo = createLivroDto.titulo.toLowerCase().replaceAll(' ', '');
-        createLivroDto.autor = createLivroDto.autor.toLowerCase().replaceAll(' ', '');
-        this.livrosService.create(createLivroDto);
     }
 
     //Get /livros/titulo?titulo=exemplo
@@ -37,6 +30,20 @@ export class LivrosController {
     @Get(':id')
     retornarPorId(@Param('id') id: string){
         return this.livrosService.findOne(id);
+    }
+
+    //Post /livros (Body no postman com: name<string>, autor<string>, ano<number>)
+    @Post()
+    create(@Body() createLivroDto: CreateLivroDto){
+        createLivroDto.titulo = createLivroDto.titulo.toLowerCase().replaceAll(' ', '');
+        createLivroDto.autor = createLivroDto.autor.toLowerCase().replaceAll(' ', '');
+        this.livrosService.create(createLivroDto);
+    }
+
+    //Patch /livros/0 <- id (Body no postman com ao menos um valor)
+    @Patch(':id')
+    update(@Param('id') id: string, @Body() updateLivroDto: UpdateLivroDto){
+        return this.livrosService.update(id, updateLivroDto)
     }
 
     @UseGuards(AdminGuard) //header admin: true

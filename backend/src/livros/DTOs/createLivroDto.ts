@@ -1,4 +1,5 @@
-import { IsInt, IsString, MinLength, Max } from "class-validator";
+import { IsInt, IsString, IsEnum, MinLength, Max, IsOptional } from "class-validator";
+import { LivroStatus } from "../enums/livroStatus.js";
 
 export class CreateLivroDto  {
     @IsString()
@@ -11,5 +12,9 @@ export class CreateLivroDto  {
 
     @IsInt()
     @Max(new Date().getFullYear())
-    ano: number
+    ano: number;
+
+    @IsEnum(LivroStatus)
+    @IsOptional()
+    status?: LivroStatus
 }
